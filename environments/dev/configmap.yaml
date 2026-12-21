@@ -1,0 +1,12 @@
+
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: portal-config
+  namespace: default
+
+data:
+  JAVA_TOOL_OPTIONS: "-Xms128m -Xmx256m"
+  LOGGING_LEVEL_ROOT: "INFO"
+  SERVER_PORT: "7029"
