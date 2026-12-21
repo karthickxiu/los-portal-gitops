@@ -1,0 +1,69 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: los-portal
+  namespace: default
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: los-portal
+
+  strategy:
+    type: RollingUpdate
+
+  template:
+    metadata:
+      labels:
+        app: los-portal
+
+    spec:
+      containers:
+        - name: portal
+          image: 840255882791.dkr.ecr.ap-south-1.amazonaws.com/los-portal:14
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 7029
+
+          envFrom:
+            - configMapRef:
+                name: portal-config
+            - secretRef:
+                name: portal-db-secret
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 7029
+            periodSeconds: 5
+            failureThreshold: 12
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 7029
+            periodSeconds: 5
+            failureThreshold: 3
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 7029
+            periodSeconds: 10
+            failureThreshold: 3
+
+      imagePullSecrets:
+        - name: ecr-secret
