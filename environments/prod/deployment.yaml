@@ -4,10 +4,10 @@ kind: Deployment
 
 metadata:
   name: los-portal
-  namespace: default
+  namespace: prod
 
 spec:
-  replicas: 1
+  replicas: 0
   revisionHistoryLimit: 10
 
   selector:

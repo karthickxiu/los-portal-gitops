@@ -4,7 +4,7 @@ kind: ConfigMap
 
 metadata:
   name: portal-config
-  namespace: default
+  namespace: prod
 
 data:
   JAVA_TOOL_OPTIONS: "-Xms128m -Xmx256m"
